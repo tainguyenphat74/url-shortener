@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Mechanical gate: no commit unless typecheck + lint + test pass.
+# Enabled automatically by the "prepare" npm script (git config core.hooksPath .githooks).
+set -euo pipefail
+
+echo "[pre-commit] typecheck…"
+npm run --silent typecheck
+
+echo "[pre-commit] lint…"
+npm run --silent lint
+
+echo "[pre-commit] test…"
+npm run --silent test
+
+echo "[pre-commit] all gates green ✓"

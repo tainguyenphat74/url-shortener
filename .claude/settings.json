@@ -1,0 +1,16 @@
+{
+  "//": "Claude-Code-native guardrail. A PreToolUse hook that blocks a `git commit` Bash call unless the local gates pass. This is the agent-facing twin of .githooks/pre-commit — the git hook is the universal layer (any tool, any human), this one specifically stops the agent from committing red. Both are checked into the repo, so they travel to any machine.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if echo \"$CLAUDE_TOOL_INPUT\" | grep -Eq 'git +commit'; then npm run --silent typecheck && npm run --silent lint && npm run --silent test || { echo 'Gates failed — commit blocked.' >&2; exit 2; }; fi"
+          }
+        ]
+      }
+    ]
+  }
+}
