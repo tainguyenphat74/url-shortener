@@ -3,10 +3,10 @@
 Legend: [ ] todo · [~] in progress · [x] done
 
 ## Phase 0 — Guardrails
-- [ ] T1 Scaffold (Next.js + TS strict, scripts, Vitest, ESLint+Prettier, .gitignore)
-- [ ] T2 CI (.github/workflows/ci.yml: typecheck+lint+test)
-- [ ] T3 Conventions (CLAUDE.md + .claude/settings.json commit hook)
-- [ ] ⛳ Checkpoint A: gates green on empty scaffold, draft-PR flow verified
+- [x] T1 Scaffold (Next.js + TS strict, scripts, Vitest, ESLint+Prettier, .gitignore)
+- [x] T2 CI (.github/workflows/ci.yml: typecheck+lint+test+build)
+- [x] T3 Conventions (CLAUDE.md + .githooks/pre-commit + .claude/settings.json)
+- [x] ⛳ Checkpoint A: repo live, CI green on main, branch protection on (CI required + PR-only)
 
 ## Phase 1 — Pure logic (TDD)
 - [ ] T4 lib/validate.ts (+ tests) — http/https only
